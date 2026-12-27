@@ -224,3 +224,32 @@ for(let i=0;i<9;i++){const e=document.createElement('span');e.className='fx';e.t
 render();
 (async()=>{try{const x=JSON.parse(localStorage.getItem('bgz'));if(x){await connect();code=x.code;me=x.me;enter()}}catch(e){}})();
 </script></body></html>
+async function restoreRoom() {
+  let saved;
+
+  try {
+    saved = JSON.parse(localStorage.getItem('bgz') || 'null');
+  } catch (e) {}
+
+  if (!saved || !saved.code || !['s', 'n'].includes(saved.me)) return;
+
+  try {
+    await connect();
+
+    const player = await db
+      .ref(`rooms/${saved.code}/players/${saved.me}`)
+      .get();
+
+    if (player.exists() && player.val().uid === uid) {
+      code = saved.code;
+      me = saved.me;
+      enter();
+    } else {
+      localStorage.removeItem('bgz');
+    }
+  } catch (e) {
+    fail(e);
+  }
+}
+
+restoreRoom();
