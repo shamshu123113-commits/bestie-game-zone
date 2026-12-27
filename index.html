@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bestie Game Zone – Shams & Nisha Edition</title>
+<meta name="claude:search" content="A pink and gold two-player friendship game website with Memory Match, Tic Tac Toe, Dots and Boxes, Snake and Ladder, friendship questions and a closing letter. Includes a solo preview mode.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#f8e1e4;--bg2:#fbf6ec;--bg3:#efd9d6;--card:#fffaf4b8;--solid:#fffaf3;--ink:#4a2835;--soft:#80596a;--head:#8c4a60;--pink:#b85c75;--blue:#6f5590;--gold:#b8954f;--line:#c9a96688;--foil:linear-gradient(120deg,#f6e7c1,#d9bc7c 45%,#f3e2b8 70%,#c6a263)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg1:#35202a;--bg2:#241a1e;--bg3:#3b2630;--card:#4a303cb3;--solid:#4a303c;--ink:#f8e9e4;--soft:#d5b9bf;--head:#eed3a4;--line:#d9bc7c66}}
+*{box-sizing:border-box}
+html{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+body{margin:0;min-height:100vh;font:400 15px/1.65 Poppins,sans-serif;color:var(--ink);background:radial-gradient(circle at 15% 8%,var(--bg1),transparent 55%),radial-gradient(circle at 90% 85%,var(--bg3),transparent 55%),var(--bg2);background-attachment:fixed;text-align:center;overflow-x:hidden}
+#app{max-width:440px;margin:auto;padding:20px 16px;position:relative;z-index:1;overflow-wrap:break-word}
+h1,h2{font-family:'Playfair Display',serif;color:var(--head);line-height:1.3;margin:12px 0;letter-spacing:.01em}
+h1{font-size:2rem;font-weight:700}h2{font-size:1.35rem;font-weight:600}h1+h2,h1+p{color:var(--soft);font-style:italic;font-weight:500}
+small{color:var(--soft)}
+.card{background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:26px;padding:20px 16px;margin:14px 0;box-shadow:0 14px 34px #8c4a601f,inset 0 1px 0 #ffffff80}
+button,input{font:500 .92rem Poppins,sans-serif;letter-spacing:.03em;border-radius:40px;border:1px solid var(--gold);padding:13px 22px;margin:5px;max-width:100%}
+button{background:var(--foil);color:#48232f;cursor:pointer;box-shadow:0 6px 16px #a8823f33;transition:transform .2s,box-shadow .2s,filter .2s}
+@media(hover:hover){button:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 10px 24px #a8823f55;filter:brightness(1.05)}}
+button:not(:disabled):active{transform:scale(.96)}button:focus-visible,input:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+button:disabled{opacity:.5;box-shadow:none}
+.alt{background:var(--card);color:var(--ink)}
+input{width:100%;margin:8px 0;text-align:center;text-transform:uppercase;letter-spacing:6px;background:var(--solid);color:var(--ink)}
+.row{display:flex;gap:10px}.row>.card{flex:1;min-width:0;margin:8px 0;padding:14px 6px}
+.av{font-size:2.3rem;filter:saturate(.75)}.row .av{width:64px;height:64px;line-height:64px;margin:0 auto 6px;font-size:1.8rem;border-radius:50%;background:var(--solid);border:1px solid var(--gold);box-shadow:0 0 0 4px #c9a96626}
+.turn{box-shadow:0 0 0 2px var(--gold),0 12px 30px #b85c7533}
+.in{animation:in .8s cubic-bezier(.2,.7,.2,1)}@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.fx{position:fixed;bottom:-30px;pointer-events:none;font-size:.85rem;color:var(--gold);opacity:.55;filter:saturate(.6);animation:up linear infinite}
+@keyframes up{50%{transform:translate(26px,-55vh) rotate(14deg)}to{transform:translate(-8px,-112vh);opacity:0}}
+.conf{position:fixed;top:-20px;width:5px;height:10px;border-radius:3px;pointer-events:none;animation:fall 3.2s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.mem button{margin:0;padding:0;aspect-ratio:3/4;border-radius:14px;font-size:1.6rem;opacity:1;color:#8c4a60;background:linear-gradient(145deg,#f5dcdf,#e2bfc4);box-shadow:inset 0 0 0 3px #fff8,inset 0 0 0 4px var(--line),0 6px 14px #8c4a6026}
+.mem .up{background:var(--solid);animation:flip .45s}.mem .got{box-shadow:0 0 0 1px var(--gold),0 0 18px #d9bc7c99}
+@keyframes flip{from{transform:rotateY(90deg)}}
+.ttt{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ttt button{margin:0;padding:0;aspect-ratio:1;border-radius:20px;font:500 3rem 'Playfair Display',serif;background:var(--card);color:var(--pink);opacity:1;box-shadow:0 8px 20px #8c4a601f}
+.ttt span{display:inline-block;animation:pop .4s}@keyframes pop{from{transform:scale(.3);opacity:0}}
+.ttt .line{background:var(--foil);color:#6e2f45;animation:pop .6s}
+.dots{display:grid;grid-template-columns:repeat(4,12px 1fr) 12px;grid-template-rows:repeat(4,12px 60px) 12px;padding:16px;border-radius:24px;background:var(--card);border:1px solid var(--line);box-shadow:0 14px 34px #8c4a601f}
+.dot{background:var(--foil);border:1px solid var(--gold);border-radius:50%}
+.dots button{margin:0;padding:0;border:0;border-radius:6px;background:#c9a96630;opacity:1;position:relative;min-width:0;box-shadow:none}
+.dots button:after{content:"";position:absolute;inset:-9px}
+.dots .s{background:var(--pink);animation:pop .3s}.dots .n{background:var(--blue);animation:pop .3s}
+.box{display:flex;align-items:center;justify-content:center;font-size:1.4rem;animation:pop .4s}
+.board{position:relative;aspect-ratio:1;display:grid;grid-template-columns:repeat(10,1fr);border:5px solid #d9bc7c;border-radius:14px;overflow:hidden;box-shadow:0 16px 36px #8c4a6033;color:#80596a}
+.board div.c{background:#f4dcde;font-size:.55rem;text-align:left;padding:1px 2px}.board div.c:nth-child(odd){background:#fcf5e8}
+.board svg{position:absolute;inset:0;width:100%;height:100%}
+.tok{position:absolute;width:6%;height:6%;border-radius:50%;border:2px solid #fbf0d4;transition:left .9s,top .9s;box-shadow:0 3px 7px #0006}
+.die{font-size:4.2rem;line-height:1.2;display:inline-block;color:var(--head)}.spin{animation:spin .7s}@keyframes spin{to{transform:rotate(720deg)}}
+.code{font:700 2rem 'Playfair Display',serif;letter-spacing:7px;background:var(--foil);color:#48232f}
+.letter{white-space:pre-line;text-align:left;line-height:2;font-weight:300;padding:30px 22px;background:var(--solid);border:1px solid var(--gold);outline:1px solid var(--line);outline-offset:-8px}
+.tag{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:6px 16px;font-size:.76rem;font-weight:500;letter-spacing:.05em}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="app"></div>
+<script src="firebase-config.js"></script>
+<script>
+const N={s:'Shams',n:'Nisha'},AV={s:'👑',n:'🦋'},GN=['Memory Match 🧠','Tic Tac Toe ❌⭕','Dots and Boxes ✏️','Snake and Ladder 🐍'];
+const GD=['Cards palto aur jodi dhundo','Teen ek line mein lagao','Lines banao, boxes jeeto','Dice ghumao, 100 tak pahuncho'],GI=['🃏','⭕','🔲','🎲'];
+const LAD={4:25,13:46,33:49,42:63,50:69,62:81,74:92},SN={27:5,40:3,43:18,54:31,66:45,76:58,89:53,99:41};
+const Q=`Hamari friendship mein sabse special moment kaunsa hai?|Pehli lambi baatein|Jab mushkil mein saath diya|Saath hasna bina wajah|Har din ek special moment hai
+Hum dono mein zyada funny kaun hai?|Shams|Nisha|Dono barabar|Jab saath hon tab dono
+Hamari sabse funny memory kya hai?|Woh bewajah wali hasi|Ek ajeeb si galti|Late night ki baatein|Itni hain ki gin nahi sakte
+Kaun pehle naraz hota hai?|Shams|Nisha|Dono ek saath|Koi nahi, hum cool hain
+Hum dono mein zyada caring kaun hai?|Shams|Nisha|Dono barabar|Apne apne andaaz mein
+Meri kaunsi baat tumhe hamesha yaad rahegi?|Tumhari smile|Tumhari care|Tumhari funny baatein|Tumhara saath dena
+Hamari dosti ko ek word mein kya kahogi?|Special|Masti|Sukoon|Anmol
+Hum dono mein zyada dramatic kaun hai?|Shams|Nisha|Dono full filmy|Mood pe depend karta hai
+Hamari friendship ki sabse cute baat kya hai?|Chhoti baatein share karna|Nok-jhok ke baad phir hasna|Ek doosre ki fikr|Bina bole samajh jaana
+Agar hamari dosti ka ek naam hota toh kya hota?|Do Titliyan|Masti Express|Dil Wali Dosti|Little Happiness`.split('\n').map(l=>l.split('|'));
+const LETTER=`Meri Pyari Shehzadi, 💗
+
+Toh bas, hamari chhoti si Game World yahin khatam hoti hai...
+
+Lekin jaane se pehle tumse kuch kehna tha.
+
+Maine ye website banate waqt har chhoti cheez mein bas ek hi khayal rakha — tum ise dekho, enjoy karo aur khul kar muskurao.
+
+Mujhe nahi pata tumhe kaunsa game sabse zyada pasand aaya, lekin meri favourite cheez toh ye hai ki is chhoti si duniya mein tum aur main dono saath hain. 🥹
+
+Tumhare saath hasi-mazaak karna, chhoti-chhoti baatein share karna aur khoobsurat memories banana mere liye bahut special hai.
+
+Main chahti hoon hamari dosti hamesha aisi hi rahe — kabhi masti, kabhi nok-jhok, kabhi hasi aur hamesha ek doosre ke liye care.
+
+Nisha, tumhari smile bahut precious hai. Use hamesha sambhal kar rakhna. 💕
+
+Thank you meri is little world ko itna special banane ke liye.
+
+Lots and lots of love,
+
+Tumhari Shams 💗
+
+Ek chhoti si duniya, do special friends aur dher saari beautiful memories.`;
+
+const $=id=>document.getElementById(id),other=p=>p=='s'?'n':'s',rnd=n=>Math.random()*n|0;
+let mode=null,me='s',code='',S=null,local='welcome',players={},db,uid,shown='',note='',pos=[1,1],rolls=0,upSet='',timer,busy=0;
+
+function newGame(id){const g={id,turn:id%2?'n':'s',pts:{s:0,n:0},w:null};
+ if(id==0){g.d=[...'🌸🦋💖🍓🌙⭐🎀🧁'].flatMap(x=>[x,x]);for(let i=15;i;i--){const j=rnd(i+1);[g.d[i],g.d[j]]=[g.d[j],g.d[i]]}g.f=[];g.m=Array(16).fill('')}
+ if(id==1)g.b=Array(9).fill('');
+ if(id==2)g.e=Array(81).fill('');
+ if(id==3){g.p={s:1,n:1};g.die=1;g.rolls=0}
+ return g}
+const fresh=()=>({v:'connected',i:0,g:null,sc:{s:0,n:0,d:0,t:0},q:0,a:[],hist:[]});
+function finish(s,w){if(s.g.w)return;s.g.w=w;s.sc.t++;s.sc[w]++;s.v='win'}
+const top2=p=>p.s>p.n?'s':p.n>p.s?'n':'d';
+
+// All moves pass through here (same rules for preview and online)
+function reduce(s,a,by){const g=s.g;
+ if(a.t=='enter'&&s.v=='connected')s.v='world';
+ else if(a.t=='play'&&s.v=='world'){s.g=newGame(s.i);s.v='game'}
+ else if(a.t=='again'&&s.v=='win'){s.g=newGame(g.id);s.v='game'}
+ else if(a.t=='next'&&s.v=='win'){s.i=g.id+1;if(s.i<4){s.g=newGame(s.i);s.v='game'}else s.v='quiz'}
+ else if(a.t=='force'&&mode=='preview'&&s.v=='game')finish(s,a.w);
+ else if(a.t=='ans'&&s.v=='quiz'){s.a[s.q]=s.a[s.q]||{};if(s.a[s.q][a.p]!=null)return;s.a[s.q][a.p]=a.k}
+ else if(a.t=='nq'&&s.v=='quiz'&&a.q==s.q){const x=s.a[s.q]||{};if(x.s==null||x.n==null)return;if(s.q<9)s.q++;else s.v='done'}
+ else if(a.t=='end'&&s.v=='done')s.v='end';
+ else if(a.t=='restart'&&s.v=='end'){s.hist.push(s.a);s.a=[];s.q=0;s.i=0;s.g=null;s.v='world'}
+ else if(s.v!='game')return;
+ else if(a.t=='hide'){if(g.f.length!=2)return;g.f=[];g.turn=other(g.turn)}
+ else if(by!=g.turn)return;
+ else if(a.t=='flip'&&g.id==0){const k=a.k;if(g.f.length>1||g.f.includes(k)||g.m[k])return;g.f.push(k);
+  if(g.f.length==2&&g.d[g.f[0]]==g.d[k]){g.f.forEach(x=>g.m[x]=by);g.f=[];g.pts[by]++;if(g.m.every(x=>x))finish(s,top2(g.pts))}}
+ else if(a.t=='xo'&&g.id==1){if(g.b[a.k])return;g.b[a.k]=by;
+  const L=['012','345','678','036','147','258','048','246'].find(l=>[...l].every(i=>g.b[i]==by));
+  if(L){g.line=L;g.pts[by]=1;finish(s,by)}else if(g.b.every(x=>x))finish(s,'d');else g.turn=other(by)}
+ else if(a.t=='edge'&&g.id==2){if(g.e[a.k])return;g.e[a.k]=by;let got=0;
+  for(let r=1;r<9;r+=2)for(let c=1;c<9;c+=2){const i=r*9+c;if(!g.e[i]&&[i-9,i+9,i-1,i+1].every(x=>g.e[x])){g.e[i]=by;g.pts[by]++;got=1}}
+  if(g.pts.s+g.pts.n==16)finish(s,top2(g.pts));else if(!got)g.turn=other(by)}
+ else if(a.t=='roll'&&g.id==3){g.die=1+rnd(6);g.rolls++;let p=g.p[by]+g.die;if(p<=100)g.p[by]=LAD[p]||SN[p]||p;
+  g.pts={...g.p};if(g.p[by]==100)finish(s,by);else g.turn=other(by)}
+ else return;
+ return s}
+
+const pack=(c,rev)=>({d:JSON.stringify(c),turn:c.v=='game'?c.g.turn:'any',rev});
+let ans={},akey='',peeking=0;
+function watch(){if(S.v!='quiz')return;const k=S.hist.length+'/'+S.q;if(k==akey)return;
+ if(akey)db.ref(`rooms/${code}/answers/${akey}`).child('s').off(),db.ref(`rooms/${code}/answers/${akey}`).child('n').off();
+ akey=k;ans={};peeking=0;const base=`rooms/${code}/answers/${k}/`,o=other(me);
+ const peek=()=>{if(akey!=k)return;db.ref(base+o).on('value',x=>{if(akey==k&&x.val()!=null){ans[o]=x.val();render()}},()=>setTimeout(peek,1000))};
+ db.ref(base+me).on('value',x=>{if(akey!=k||x.val()==null)return;ans[me]=x.val();render();if(!peeking){peeking=1;setTimeout(peek,500)}},fail)}
+function act(a){
+ if(mode=='online'&&a.t=='ans'){db.ref(`rooms/${code}/answers/${akey}/${me}`).set(a.k).catch(fail);return}
+ if(mode=='preview'){const c=reduce(JSON.parse(JSON.stringify(S)),a,S.g&&S.g.turn);if(c){S=c;render()}}
+ else db.ref(`rooms/${code}/state`).transaction(v=>{if(v==null)return v;const p=JSON.parse(v.d);if(a.t=='nq'&&akey==p.hist.length+'/'+p.q)p.a[p.q]={...ans};const c=reduce(p,a,me);if(!c)return;c.a=[];return pack(c,v.rev+1)},e=>{if(e){note='Move save nahi hua. Internet check karo.';render()}},false)}
+const B=(label,a,cls='',off=0)=>`<button class="${cls}" ${off?'disabled':''} data-a='${JSON.stringify(a)}'>${label}</button>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=JSON.parse(b.dataset.a);note='';
+ if(a.t=='go'){local=a.v;render()}
+ else if(a.t=='preview'){mode='preview';local='room';render()}
+ else if(a.t=='create'&&mode=='preview'){code='DEMO'+(10+rnd(90));local='sim';render();setTimeout(()=>{S=fresh();local='';render()},3000)}
+ else if(a.t=='exit'){try{localStorage.removeItem('bgz')}catch(e){}location.hash='';location.reload()}
+ else if(a.t=='create'||a.t=='join'){if(busy)return;busy=1;(a.t=='create'?create():join($('code').value.trim().toUpperCase())).finally(()=>busy=0)}
+ else if(a.t=='myid')connect().then(()=>{note='Player ID: '+uid;render()},fail);else if(a.t=='copy')copy();else if(a.t=='share'){navigator.share?navigator.share({text:'Bestie Game Zone room code: '+code}).catch(()=>{}):copy()}
+ else act(a)});
+function copy(){const fail=()=>{note='Copy nahi hua. Code ko dabaa kar copy karo.';render()};navigator.clipboard?navigator.clipboard.writeText(code).then(()=>{note='Code copy ho gaya! 💗';render()},fail):fail()}
+
+// Real Online Mode (Firebase)
+const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)});
+async function connect(){const c=window.FIREBASE_CONFIG;
+ if(!c||JSON.stringify(c).includes('PASTE'))throw'Real Online Mode ke liye pehle Firebase setup chahiye. Abhi Preview Mode try karo.';
+ if(!db){for(const m of['app','auth','database'])await load(`https://www.gstatic.com/firebasejs/10.12.2/firebase-${m}-compat.js`);
+  if(!firebase.apps.length)firebase.initializeApp(c);uid=(await firebase.auth().signInAnonymously()).user.uid;db=firebase.database()}}
+const fail=e=>{note=typeof e=='string'?e:/permission/i.test(e?.code||e?.message)?'Yeh phone is room ke liye authorized nahi hai.':'Connection nahi ho paya. Internet aur Firebase setup check karo.';render()};
+async function create(){try{await connect();
+ for(let n=0;n<5;n++){code=[...Array(6)].map(()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[rnd(32)]).join('');if(!(await db.ref(`rooms/${code}/players/s`).get()).exists())break}
+ await db.ref(`rooms/${code}/players/s`).set({uid,online:true});await db.ref(`rooms/${code}/state`).set(pack(fresh(),0));me='s';enter()}catch(e){fail(e)}}
+async function join(c){try{if(!/^[A-Z0-9]{6}$/.test(c))throw'Room code 6 characters ka hona chahiye.';await connect();
+ const host=(await db.ref(`rooms/${c}/players/s`).get()).val();if(host&&host.uid==uid){code=c;me='s';return enter()}
+ if(!host)throw'Yeh room code galat ya expired hai. Dobara check karo.';
+ const r=await db.ref(`rooms/${c}/players/n`).transaction(v=>!v||v.uid==uid?{uid,online:true}:undefined,undefined,false);
+ if(!r.committed)throw'Is room mein Nisha pehle se hai.';code=c;me='n';enter()}catch(e){fail(e)}}
+function enter(){mode='online';local='';try{localStorage.setItem('bgz',JSON.stringify({code,me}))}catch(e){}
+ const mine=db.ref(`rooms/${code}/players/${me}/online`);
+ db.ref('.info/connected').on('value',x=>{if(x.val())mine.onDisconnect().set(false).then(()=>mine.set(true));render()});
+ db.ref(`rooms/${code}/players`).on('value',x=>{players=x.val()||{};render()},fail);
+ db.ref(`rooms/${code}/state`).on('value',x=>{if(x.val()){S=JSON.parse(x.val().d);watch();render()}},fail)}
+
+const online=p=>mode=='preview'?local==''||(local=='sim'&&p=='s'):!!players[p]?.online;
+const profiles=(turn,pts)=>`<div class="row">${['s','n'].map(p=>`<div class="card ${turn==p?'turn':''}"><div class="av">${AV[p]}</div><b>${N[p]}</b><br><small>${mode?(online(p)?'🟢 '+(mode=='preview'?'Simulated':'Connected'):players[p]?'⚪ Offline':'⏳ Waiting'):'Player'}</small>${pts?`<h2>${pts[p]}</h2>`:''}</div>`).join('')}</div>`;
+const score=()=>`<div class="card"><h2>Scoreboard 👑</h2>Shams Total Wins: <b>${S.sc.s}</b><br>Nisha Total Wins: <b>${S.sc.n}</b><br>Total Draws: <b>${S.sc.d}</b><br>Total Games Played: <b>${S.sc.t}</b>${mode=='preview'?'<br><small>Sirf testing scores</small>':'<br><small>Room code: '+code+'</small>'}</div>`;
+
+function game(){const g=S.g,mine=mode=='preview'||me==g.turn;let h='';
+ if(g.id==0){const up=g.d.map((_,i)=>g.f.includes(i)||g.m[i]?1:0);h=`<div class="mem">${g.d.map((x,i)=>B(up[i]?x:'✦',{t:'flip',k:i},(up[i]&&upSet[i]!='1'?'up ':'')+(up[i]&&!g.f.includes(i)?'got':up[i]?'alt':''),!mine||up[i])).join('')}</div>`;upSet=up.join('')}
+ if(g.id==1)h=`<p>Shams = X, Nisha = O</p><div class="ttt">${g.b.map((v,i)=>B(v?`<span>${v=='s'?'✕':'○'}</span>`:'',{t:'xo',k:i},g.line?.includes(i)?'line':'',!mine||v)).join('')}</div>`;
+ if(g.id==2)h=`<div class="dots">${g.e.map((v,i)=>{const r=i/9|0,c=i%9;return r%2==0&&c%2==0?'<div class="dot"></div>':r%2&&c%2?`<div class="box">${v?AV[v]:''}</div>`:B('',{t:'edge',k:i},v,!mine||v)}).join('')}</div>`;
+ if(g.id==3){const xy=n=>{const r=(n-1)/10|0,c=(n-1)%10;return[(r%2?9-c:c)*10+5,95-r*10]};
+  const draw=(o,snake)=>Object.entries(o).map(([a,b])=>{const[x,y]=xy(+a),[u,v]=xy(b);return snake?`<path d="M${x} ${y}Q${(x+u)/2+14} ${(y+v)/2} ${u} ${v}" fill="none" stroke="#75947c" stroke-width="2.2" stroke-linecap="round" opacity=".75"/><circle cx="${x}" cy="${y}" r="2.4" fill="#55735d"/>`:`<path d="M${x} ${y}L${u} ${v}" stroke="#b9861c" stroke-width="4" stroke-dasharray="1 2" opacity=".8"/>`}).join('');
+  let cells='';for(let r=9;r>=0;r--)for(let c=0;c<10;c++)cells+=`<div class="c">${r*10+(r%2?10-c:c+1)}</div>`;
+  const tok=(p,i,n)=>{const[x,y]=xy(n);return`<i class="tok" id="t${p}" style="left:${x-5+i*4}%;top:${y-3}%;background:var(${i?'--blue':'--pink'})"></i>`};
+  const moved=g.rolls!=rolls;
+  h=`<div class="board">${cells}<svg viewBox="0 0 100 100">${draw(LAD)}${draw(SN,1)}</svg>${tok('s',0,pos[0])}${tok('n',1,pos[1])}</div><p>🔴 Shams: <b>${g.p.s}</b> &nbsp; 🟣 Nisha: <b>${g.p.n}</b></p><span class="die ${moved?'spin':''}">${'⚀⚁⚂⚃⚄⚅'[g.die-1]}</span><br>${B('Dice Ghumao 🎲',{t:'roll'},'',!mine)}<br><small>100 par exact number se hi pahunchoge.</small>`;
+  rolls=g.rolls;setTimeout(()=>{pos=[g.p.s,g.p.n];['s','n'].forEach((p,i)=>{const e=$('t'+p),[x,y]=xy(pos[i]);if(e){e.style.left=x-5+i*4+'%';e.style.top=y-3+'%'}})},60)}
+ if(g.id==0&&g.f.length==2&&mine&&!timer)timer=setTimeout(()=>{timer=0;act({t:'hide'})},1200);
+ return`<h2>${GN[g.id]}</h2>${profiles(g.turn,g.id<3&&g.id!=1?g.pts:null)}<p><b>${N[g.turn]} ki turn ${AV[g.turn]}</b></p>${h}${mode=='preview'?`<p class="card"><small>Testing shortcuts</small><br>${['s','n','d'].map(w=>B(w=='d'?'Draw':N[w]+' jeete',{t:'force',w},'alt')).join('')}</p>`:''}`}
+
+function view(){
+ if(local=='welcome')return`<div style="padding-top:8vh"><div class="av">🦋</div><h1>Welcome Shams & Nisha! 💗</h1><h2>A Little World Made Just For Us 🦋</h2><p class="card">Yahan games bhi honge, masti bhi hogi aur dher saari smiles bhi!</p>${B("Let's Enter Our World ✨",{t:'go',v:'room'})}</div>`;
+ if(local=='room'&&mode=='preview')return`<h1>Let's Connect! 💗</h1><p>Two Friends, One Little World!</p>${profiles()}<div class="card"><h2>Create New Room</h2><p>Room banao, Nisha apne aap join karegi (simulated).</p>${B('Create New Room',{t:'create'})}</div>`;
+ if(local=='room')return`<h1>Let's Connect! 💗</h1><p>Two Friends, One Little World!</p>${profiles()}<div class="card"><h2>Create New Room</h2><p>Shams yahan se room banaye.</p>${B('Create New Room',{t:'create'})}</div><div class="card"><h2>Join Existing Room</h2><p>Nisha 6-character code daale.</p><input id="code" maxlength="6" placeholder="CODE" aria-label="Room code">${B('Join Room',{t:'join'})}</div>${B('Show My Player ID',{t:'myid'},'alt')}<div class="card"><h2>Preview Mode</h2><p>Akele poori website test karo.</p>${B('Start Preview Mode',{t:'preview'},'alt')}</div>`;
+ if(local=='sim')return`<h1>Waiting Room 💕</h1><div class="card code">${code}</div>${profiles()}<p class="card">Nisha is waiting to join the room.<br><small>Simulated Nisha abhi join kar rahi hai...</small></p><div class="av spin">🦋</div>`;
+ if(mode=='online'&&(!S||S.v=='connected')&&!(online('s')&&online('n')))return`<h1>Waiting Room 💕</h1><div class="card code">${code}</div>${B('Copy Room Code',{t:'copy'})}${B('Share Room Code',{t:'share'},'alt')}${profiles()}<div class="av spin">🦋</div><p>${players.n?'Dono players ka intezaar hai.':'Nisha is waiting to join the room.'}</p>`;
+ if(!S)return'<p>Loading ho raha hai... 💗</p>';
+ const away=mode=='online'&&!(online('s')&&online('n'))?'<p class="tag">Dusra player offline hai. Progress saved hai.</p>':'';
+ const g=S.g;
+ if(S.v=='connected')return`<div class="av">🥹</div><h1>Yayyy! We Are Connected! 💗</h1><p>Ab hamari little Game World shuru hoti hai! 🦋</p>${profiles()}<p class="tag">Both Players Ready</p>${B('Enter Game World 🎮',{t:'enter'})}`;
+ if(S.v=='world')return away+`<h1>Game World 🎮</h1>${GN.map((n,i)=>`<div class="card"><div class="av">${GI[i]}</div><h2>${n}</h2><p>${GD[i]}</p>${B(i<S.i?'Complete ✓':i>S.i?'Locked 🔒':'Play',{t:'play'},'',i!=S.i)}</div>`).join('')}${score()}`;
+ if(S.v=='game')return away+game();
+ if(S.v=='win')return away+`<div class="av">🏆✨</div><h1>${g.w=='s'?'Yayyy! Shams Is The Champion! 👑':g.w=='n'?'Wowww! Nisha Is The Champion! 👑':"Oops! It's a Tie! Dono equally amazing ho! 💗"}</h1><div class="card">${GN[g.id]}<br><b>Final Score: Shams ${g.pts.s}, Nisha ${g.pts.n}</b><p>Kya mast khela! ⭐</p></div>${g.id==1?`<div class="ttt" style="max-width:180px;margin:auto">${g.b.map((v,i)=>`<button disabled class="${g.line?.includes(i)?'line':''}" style="font-size:1.6rem">${v?(v=='s'?'✕':'○'):''}</button>`).join('')}</div>`:''}${B('Play Again 🔁',{t:'again'},'alt')}${B('Next Game ➜',{t:'next'})}${score()}`;
+ if(S.v=='quiz'){const q=Q[S.q],x=mode=='online'?ans:S.a[S.q]||{},both=x.s!=null&&x.n!=null;
+  const opts=p=>`<div class="card"><b>${N[p]} ${AV[p]}</b><br>${x[p]!=null?'<p>Jawab lock ho gaya 💌</p>':q.slice(1).map((o,k)=>B(o,{t:'ans',p,k},'alt')).join('')}</div>`;
+  return away+`<h2>Our Friendship – Shams & Nisha 💗</h2><p>Question ${S.q+1} of 10</p><h2>${q[0]}</h2>${both?['s','n'].map(p=>`<div class="card in"><b>${N[p]}'s Answer</b><h2>${q[x[p]+1]}</h2></div>`).join('')+B(S.q<9?'Next Question':'Finish 💗',{t:'nq',q:S.q}):mode=='preview'?opts('s')+opts('n'):opts(me)+(x[me]!=null?`<p>${N[other(me)]} ke jawab ka intezaar hai...</p>`:'<p>Option tap karte hi jawab lock hoga.</p>')}`}
+ if(S.v=='done')return`<div class="av">🎉💗🦋</div><h1>Friendship Complete!</h1><p class="card">Dono ne saare 10 sawaalon ke jawab de diye!</p>${B('Ek Aakhri Cheez Dekho 💌',{t:'end'})}`;
+ return`<h1>A Little Piece of My Heart... 🦋</h1><div class="card letter in">${LETTER}</div><h2>Shams ♡ Nisha</h2><p>A Friendship Full of Little Happiness. 🦋</p><p>Made with love, just for you. 💗</p>${B('Play Our Games Again 🔄',{t:'restart'})}`}
+
+function render(){const key=local||(S&&S.v+(S.g?.id??'')+S.q),changed=key!=shown,typed=$('code')?.value;
+ if(changed&&S?.v=='game'&&S.g.id==3){pos=[S.g.p.s,S.g.p.n];rolls=S.g.rolls}
+ if(changed)upSet='';
+ $('app').innerHTML=(mode=='preview'?'<div class="tag">Preview Mode – Testing Only</div>':'')+(note?`<p class="tag" role="status">${note}</p>`:'')+`<div class="${changed?'in':''}">${view()}</div>`+(mode?B('Bahar Jao',{t:'exit'},'alt'):'');
+ if(typed&&$('code'))$('code').value=typed;
+ if(changed){shown=key;scrollTo(0,0);if(S&&['connected','win','done','end'].includes(S.v)&&!local)for(let i=0;i<60;i++){const c=document.createElement('i');c.className='conf';c.style.cssText=`left:${rnd(100)}%;background:${['#c98a9b','#d9bc7c','#f0d5d8'][i%3]};animation-delay:${rnd(150)/100}s`;document.body.append(c);setTimeout(()=>c.remove(),4600)}}}
+for(let i=0;i<9;i++){const e=document.createElement('span');e.className='fx';e.textContent=['✦','🦋','✧'][i%3];e.style.cssText=`left:${rnd(95)}%;animation-duration:${9+rnd(10)}s;animation-delay:-${rnd(15)}s`;document.body.append(e)}
+render();
+(async()=>{try{const x=JSON.parse(localStorage.getItem('bgz'));if(x){await connect();code=x.code;me=x.me;enter()}}catch(e){}})();
+</script></body></html>
